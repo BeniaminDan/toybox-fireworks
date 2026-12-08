@@ -1,0 +1,152 @@
+/* The kind picker lives inside the toolbar, so it uses the toolbar's own colours. */
+.kind-pill {
+    gap: 6px;
+    padding-left: 8px;
+}
+
+.kind-pill canvas {
+    width: 22px;
+    height: 22px;
+}
+
+.kind-panel {
+    max-height: calc(100cqh - 90px);
+    overflow-y: auto;
+}
+
+.kind-list {
+    width: min(660px, calc(100cqw - 48px));
+}
+
+.kind-top {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 10px 6px 2px;
+}
+
+.kind-top:first-child {
+    margin-top: 2px;
+}
+
+.kind-heading {
+    flex: 1;
+    margin: 0;
+    color: var(--fg-soft);
+    font: 400 11px/1 var(--mono);
+}
+
+.kind-heading::before {
+    content: "// ";
+}
+
+.kind-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(78px, 1fr));
+    gap: 2px;
+}
+
+.kind-cell {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 4px 2px 5px;
+    border-radius: 14px;
+    transition: background 0.2s;
+}
+
+.kind-cell:hover {
+    background: var(--hover);
+}
+
+.kind-cell[aria-pressed="true"] {
+    box-shadow: inset 0 0 0 1.5px var(--fg);
+}
+
+.kind-cell canvas {
+    width: 40px;
+    height: 40px;
+}
+
+.kind-cell span {
+    max-width: 100%;
+    color: var(--fg-soft);
+    font: 400 10.5px/1.2 var(--mono);
+    text-align: center;
+    text-wrap: balance;
+}
+
+.kind-cell[aria-pressed="true"] span {
+    color: var(--fg);
+}
+
+/* "Choose what's in Mix": the cells become switches. */
+.kind-link {
+    padding: 4px 10px;
+    border-radius: 999px;
+    color: var(--fg);
+    font-size: 12.5px;
+    font-weight: 600;
+    box-shadow: inset 0 0 0 1px var(--edge-soft);
+}
+
+.kind-link:hover {
+    background: var(--hover);
+}
+
+.kind-link.strong {
+    background: var(--chosen);
+    color: var(--chosen-fg);
+    box-shadow: none;
+}
+
+.kind-link:disabled {
+    opacity: 0.4;
+}
+
+.kind-count {
+    margin: 0;
+    color: var(--fg);
+    font-size: 12.5px;
+}
+
+.kind-list:not(.choosing) :is(.kind-count, .kind-link:not(:first-of-type)) {
+    display: none;
+}
+
+.choosing .kind-link:first-of-type,
+.choosing .kind-mix,
+.choosing .kind-tool {
+    display: none;
+}
+
+.choosing .kind-top:first-child .kind-heading {
+    display: none;
+}
+
+.choosing .kind-count {
+    flex: 1;
+}
+
+.choosing .kind-cell {
+    position: relative;
+}
+
+.choosing .kind-cell[aria-pressed="false"] {
+    opacity: 0.35;
+}
+
+.choosing .kind-cell[aria-pressed="true"] {
+    box-shadow: none;
+}
+
+.choosing .kind-cell[aria-pressed="true"]::after {
+    content: "✓" / "";
+    position: absolute;
+    top: 4px;
+    right: 8px;
+    color: var(--fg);
+    font-size: 11px;
+    font-weight: 700;
+}
